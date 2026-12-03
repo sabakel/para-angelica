@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f21">
+  <meta name="description" content="Un pequeño universo de flores, libros y estrellas para Angélica.">
+  <title>Un universo para ti · Angélica</title>
+  <script type="module" crossorigin src="./assets/index-C5K3iBVJ.js"></script>
+  <link rel="stylesheet" href="./assets/index-DrXctPHJ.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="bar">
+    <span class="brand">✦ <span>Un universo para ti</span></span>
+    <nav aria-label="Controles de la experiencia">
+      <button id="map" hidden>← Galaxia</button>
+      <button id="treasures" title="Pequeños tesoros" aria-label="Pequeños tesoros">✧ <span>0</span></button>
+      <button id="sound" aria-label="Reproducir ambiente" title="Ambiente">♫</button>
+      <button id="settings" aria-label="Ajustes" title="Ajustes">⚙</button>
+    </nav>
+  </header>
+  <main id="scene" tabindex="-1">
+    <section class="center star-entry">
+      <span class="ornament" aria-hidden="true">✦</span>
+      <a id="enter-universe" class="primary" href="./universo.html">Entre las estrellas</a>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <audio id="ambient" loop preload="none"></audio>
+  <script id="file-entry">
+    if (location.protocol === 'file:' && !window.universeEntryRequested) {
+      const loadLocalEntry = (base, fallback) => {
+        window.universeAssetBase = base;
+        const script = document.createElement('script');
+        script.src = base + 'portable-entry.js';
+        script.onerror = fallback;
+        document.head.append(script);
+      };
+      loadLocalEntry('./public/', () => loadLocalEntry('./'));
+    }
+  </script>
+</body>
+</html>
